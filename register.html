@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+
+<body>
+
+<h1>Đăng ký</h1>
+
+<input type="text" id="username" placeholder="Tài khoản">
+<br><br>
+<input type="password" id="password" placeholder="Mật khẩu">
+<br><br>
+
+<button onclick="register()">Đăng ký</button>
+
+<script>
+async function register() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    let res = await fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    });
+
+    let data = await res.json();
+    alert(data.message);
+}
+</script>
+
+</body>
+</html>
